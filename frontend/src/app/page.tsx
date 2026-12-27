@@ -189,22 +189,6 @@ export default function Home() {
         </div>
       </section>
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-4">
-          {[
-            ["⌂", "Home", "#"],
-            ["▣", "Bookings", "#bookings"],
-            ["⌁", "Trips", "#trips"],
-            ["♙", "Profile", "#profile"],
-          ].map(([icon, label, href], index) => (
-            <a key={label} href={href} className={`flex flex-col items-center gap-1 py-2 text-[11px] font-bold ${index === 0 ? "text-[#1769e0]" : "text-slate-500"}`}>
-              <span className="text-lg">{icon}</span>
-              {label}
-            </a>
-          ))}
-        </div>
-      </nav>
-
       <Footer />
     </main>
   );
