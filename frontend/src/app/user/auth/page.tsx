@@ -92,7 +92,7 @@ export default function UserAuthPage() {
 
   return (
     <>
-      <main className="relative h-screen overflow-hidden bg-[#08111f] text-white">
+      <main className="relative min-h-[100svh] bg-[#08111f] text-white md:h-screen md:min-h-0 md:overflow-hidden">
         {success && <div className="fixed bottom-5 left-1/2 z-[100] -translate-x-1/2 text-sm font-semibold text-green-300">{success}</div>}
 
         {/* Background */}
@@ -105,8 +105,8 @@ export default function UserAuthPage() {
         <div className="fixed inset-0 bg-[#06101d]/65 backdrop-blur-[2px]" />
 
         {/* Content */}
-        <div className="relative z-10 flex h-screen items-center justify-center px-4 py-6 sm:px-6">
-          <div className="relative h-[650px] w-full max-w-[1000px] overflow-hidden rounded-[30px] border border-white/20 bg-white/[0.10] shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+        <div className="relative z-10 flex min-h-[100svh] items-center justify-center px-4 py-6 sm:px-6 md:h-screen md:min-h-0">
+          <div className="relative h-[min(760px,calc(100svh-32px))] min-h-[620px] w-full max-w-[1000px] overflow-hidden rounded-[30px] border border-white/20 bg-white/[0.10] shadow-[0_25px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl md:h-[650px] md:min-h-0">
 
             {/* Logo */}
             <div className="relative z-20 flex flex-col items-center pt-10">
@@ -151,10 +151,10 @@ export default function UserAuthPage() {
             </div>
 
             {/* Heading */}
-            <div className="absolute inset-x-0 bottom-0 top-[190px] grid grid-cols-2">
+            <div className="absolute inset-x-0 bottom-0 top-[190px] grid grid-cols-1 md:grid-cols-2">
               <div
-                className={`overflow-y-auto p-8 transition-opacity duration-300 ${
-                  mode === "login" ? "opacity-100" : "opacity-0"
+                className={`min-h-0 overflow-y-auto p-6 sm:p-8 transition-opacity duration-300 md:p-8 ${
+                  mode === "login" ? "opacity-100" : "hidden md:block md:opacity-0"
                 }`}
               >           
                 <h2 className="text-2xl font-bold">Welcome back</h2>
@@ -212,8 +212,8 @@ export default function UserAuthPage() {
 
 
               <div
-                className={`overflow-y-auto p-8 transition-opacity duration-300 ${
-                  mode === "signup" ? "opacity-100" : "opacity-0"
+                className={`min-h-0 overflow-y-auto p-6 sm:p-8 transition-opacity duration-300 md:p-8 ${
+                  mode === "signup" ? "opacity-100" : "hidden md:block md:opacity-0"
                 }`}
               >           
                 <h2 className="text-2xl font-bold">Create your account</h2>
