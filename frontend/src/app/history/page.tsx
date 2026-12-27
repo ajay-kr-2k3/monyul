@@ -161,9 +161,9 @@ export default function HistoryPage() {
                 <div className="absolute bottom-0 left-0 h-2/3 w-full bg-gradient-to-t from-[#07111f] via-[#07111f]/60 to-transparent" />
 
                 <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 pt-36 sm:px-8 sm:pb-24 lg:px-10 lg:pb-28">
-                    <p className="text-xs font-bold uppercase tracking-[0.45em] text-[#83b9ff]">Travelora · Tawang</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#83b9ff] sm:tracking-[0.45em]">Travelora · Tawang</p>
 
-                    <h1 className="mt-6 max-w-6xl text-[18vw] font-black leading-[0.76] tracking-[-0.1em] sm:text-[14vw] lg:text-[11vw]">
+                    <h1 className="mt-6 max-w-6xl break-words text-[clamp(4.5rem,18vw,8rem)] font-black leading-[0.82] tracking-[-0.1em] sm:text-[14vw] sm:leading-[0.76] lg:text-[11vw]">
                         HISTORY
                     </h1>
 
@@ -198,18 +198,18 @@ export default function HistoryPage() {
                                 const left = index % 2 === 0;
 
                                 return (
-                                    <article key={`${item.year}-${item.title}`} className="relative grid grid-cols-[44px_1fr] gap-5 sm:grid-cols-2 sm:gap-16">
+                                    <article key={`${item.year}-${item.title}`} className="relative grid min-w-0 grid-cols-[44px_minmax(0,1fr)] gap-4 sm:grid-cols-2 sm:gap-16">
                                         <div className="absolute left-0 top-5 z-10 grid size-10 place-items-center rounded-full border-4 border-[#f1f4f7] bg-[#1769e0] text-[9px] font-black text-white sm:left-1/2 sm:-translate-x-1/2">
                                             {String(index + 1).padStart(2, "0")}
                                         </div>
 
-                                        <div className={`${left ? "sm:col-start-1 sm:pr-16 sm:text-right" : "sm:col-start-2 sm:pl-16 sm:pt-20"}`}>
+                                        <div className={`col-start-2 min-w-0 ${left ? "sm:col-start-1 sm:pr-16 sm:text-right" : "sm:col-start-2 sm:pl-16 sm:pt-20"}`}>
                                             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1769e0]">{item.tag}</p>
                                             <p className="mt-3 text-3xl font-black tracking-tight text-black/15 sm:text-5xl">{item.year}</p>
                                         </div>
 
-                                        <div className={`${left ? "sm:col-start-2 sm:pl-16 sm:pt-20" : "sm:col-start-1 sm:row-start-1 sm:pr-16 sm:text-right"}`}>
-                                            <div className={`rounded-[28px] border border-black/10 bg-white p-6 shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl sm:p-9 ${item.type === "war" ? "bg-[#101b2b] text-white" : ""}`}>
+                                        <div className={`col-start-2 min-w-0 ${left ? "sm:col-start-2 sm:pl-16 sm:pt-20" : "sm:col-start-1 sm:row-start-1 sm:pr-16 sm:text-right"}`}>
+                                            <div className={`min-w-0 break-words rounded-[24px] border border-black/10 bg-white p-5 shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl sm:rounded-[28px] sm:p-9 ${item.type === "war" ? "bg-[#101b2b] text-white" : ""}`}>
                                                 <p className={`text-[10px] font-bold uppercase tracking-[0.25em] ${item.type === "war" ? "text-[#83b9ff]" : "text-[#1769e0]"}`}>{item.type}</p>
                                                 <h3 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">{item.title}</h3>
                                                 <p className={`mt-2 text-sm font-semibold ${item.type === "war" ? "text-white/45" : "text-black/40"}`}>{item.subtitle}</p>
@@ -260,7 +260,7 @@ export default function HistoryPage() {
                     <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#1769e0]">Sacred Tawang</p>
-                            <h2 className="mt-5 text-5xl font-black leading-[0.95] tracking-[-0.05em] sm:text-7xl">
+                            <h2 className="mt-5 break-words text-[clamp(2.5rem,11vw,4.5rem)] font-black leading-[0.95] tracking-[-0.05em] sm:text-7xl">
                                 108
                                 <span className="ml-2 text-black/20">HOLY</span>
                                 <br />
