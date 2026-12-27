@@ -94,7 +94,7 @@ export default function Home() {
           {services.map((item) => (
             <button
               key={item.id}
-              onClick={() => setService(item.id)}
+              onClick={() => router.push("/user/auth")}
               className={`flex min-h-[112px] items-center gap-4 border-b border-slate-100 px-5 py-4 text-left transition lg:border-b-0 lg:border-r last:border-r-0 ${service === item.id ? "bg-blue-50" : "hover:bg-slate-50"}`}
             >
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-3xl shadow-sm">{item.icon}</span>
